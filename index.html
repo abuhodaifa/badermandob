@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إدارة رحاب المسافرين - تقرير الأداء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d2c4d; 
+            --accent: #d9822b;
+            --white: #ffffff;
+            --error: #c0392b;
+        }
+
+        body, html {
+            margin: 0; padding: 0; min-height: 100vh; width: 100%;
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(rgba(13, 44, 77, 0.9), rgba(13, 44, 77, 0.9)), 
+                        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(25px);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 35px;
+            width: 100%; max-width: 420px;
+            padding: 25px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            color: white; text-align: center;
+        }
+
+        .logo-img {
+            width: 70px; border-radius: 15px; margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        h1 { font-size: 24px; color: var(--white); margin: 10px 0; font-weight: 900; }
+        .subtitle { color: var(--accent); font-weight: bold; margin-bottom: 25px; font-size: 13px; }
+
+        .form-group { text-align: right; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: bold; color: var(--white); opacity: 0.9; }
+
+        select, textarea {
+            width: 100%; padding: 14px; border-radius: 12px; border: none; 
+            font-family: 'Tajawal'; font-size: 15px; background: rgba(255,255,255,0.95); 
+            color: #333; box-sizing: border-box; outline: none;
+        }
+
+        .btn-submit { 
+            width: 100%; padding: 16px; background: var(--error); color: white; 
+            border: none; border-radius: 15px; font-size: 18px; font-weight: 900; 
+            cursor: pointer; transition: 0.3s; margin-top: 10px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-submit:active { transform: scale(0.96); }
+
+        .footer-note { font-size: 11px; margin-top: 20px; opacity: 0.7; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <img src="https://i.postimg.cc/85z1zZ0r/logo.jpg" class="logo-img" alt="Logo">
+        <h1>من هو أسوء مندوب؟</h1>
+        <p class="subtitle">بناءً على تجربتك.. ساعدنا في تحسين جودة خدماتنا</p>
+
+        <form id="complaintForm">
+            <!-- قائمة المناديب -->
+            <div class="form-group">
+                <label>اسم المندوب المعني:</label>
+                <select id="agent" required>
+                    <option value="" disabled selected>-- اختر الاسم من القائمة --</option>
+                    <option value="حسين">حسين</option>
+                    <option value="مؤيد">مؤيد</option>
+                    <option value="عبد الرحمن">عبد الرحمن</option>
+                    <option value="أيمن">أيمن</option>
+                    <option value="محمد">محمد</option>
+                    <option value="يوسف">يوسف</option>
+                    <option value="مهدي">مهدي</option>
+                    <option value="أنيس">أنيس</option>
+                    <option value="عبد المعطي">عبد المعطي</option>
+                    <option value="أسعد">أسعد</option>
+                </select>
+            </div>
+
+            <!-- أسباب جاهزة للشكوى -->
+            <div class="form-group">
+                <label>سبب الشكوى الرئيسي:</label>
+                <select id="mainReason" required>
+                    <option value="" disabled selected>-- اختر السبب الجاهز --</option>
+                    <option value="تأخير كبير في الرد">تأخير كبير في الرد</option>
+                    <option value="سوء المعاملة مع العميل">سوء المعاملة مع العميل</option>
+                    <option value="إعطاء معلومات خاطئة">إعطاء معلومات خاطئة</option>
+                    <option value="عدم الالتزام بمواعيد الحجز">عدم الالتزام بمواعيد الحجز</option>
+                    <option value="إهمال المكالمات والرسائل">إهمال المكالمات والرسائل</option>
+                    <option value="عدم الشرح الكافي للخدمة">عدم الشرح الكافي للخدمة</option>
+                    <option value="أخرى (يرجى التوضيح بالأسفل)">أخرى (يرجى التوضيح بالأسفل)</option>
+                </select>
+            </div>
+
+            <!-- تفاصيل إضافية -->
+            <div class="form-group">
+                <label>وصف الموقف (اختياري):</label>
+                <textarea id="details" rows="3" placeholder="إذا كان لديك تفاصيل إضافية عن الموقف..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                <i class="fab fa-whatsapp"></i> إرسال بلاغ للإدارة
+            </button>
+        </form>
+        
+        <div class="footer-note">إدارة رحاب المسافرين - نعتذر عن تجربتك وسنتخذ الإجراء اللازم</div>
+    </div>
+
+    <script>
+        document.getElementById('complaintForm').onsubmit = function(e) {
+            e.preventDefault();
+            const agent = document.getElementById('agent').value;
+            const mainReason = document.getElementById('mainReason').value;
+            const details = document.getElementById('details').value || "لا توجد تفاصيل إضافية";
+            
+            const phone = "218914753560"; // رقم الإدارة
+            const message = `🚨 *تقرير عن أسوء أداء مندوب* 🚨%0A%0A` +
+                            `👤 *المندوب:* ${agent}%0A` +
+                            `🚩 *السبب:* ${mainReason}%0A` +
+                            `📝 *التفاصيل:* %0A${details}%0A%0A` +
+                            `🏢 *إدارة رحاب المسافرين*`;
+
+            // فتح الواتساب مباشرة
+            window.location.href = `https://wa.me/${phone}?text=${message}`;
+        };
+    </script>
+</body>
+</html>
